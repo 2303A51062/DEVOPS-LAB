@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: mongo-test
+    ports:
+      - "27017:27017"
+
+  app:
+    build: .
+    container_name: pft-app-test
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/pft_ci
+    depends_on:
+      - mongo
+    command: npm run test:integration
